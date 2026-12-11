@@ -22,9 +22,9 @@ MIN_PERSON_APPEARANCES = 2  # Only include people appearing in >= 2 shows
 
 # Block weights (tune these based on nearest-neighbor sanity checks)
 WEIGHTS = {
-    "genres": 2.0,
-    "keywords": 1.5,
-    "text": 1.5,
+    "genres": 1.6,
+    "keywords": 2.0,
+    "text": 1.9,
     "people": 0.7,
     "networks": 0.8,
     "lang_type": 0.6,

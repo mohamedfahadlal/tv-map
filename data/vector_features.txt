@@ -41,11 +41,11 @@ keywords:spin off
 keywords:amused
 keywords:seinen
 keywords:based on light novel
-keywords:los angeles, california
 keywords:police detective
+keywords:los angeles, california
 keywords:female protagonist
-keywords:martial arts
 keywords:hilarious
+keywords:martial arts
 keywords:murder
 keywords:horror
 keywords:fantasy
@@ -66,7 +66,6 @@ keywords:thriller
 keywords:fantasy world
 keywords:remake
 keywords:survival
-keywords:sports
 keywords:based on movie
 keywords:police procedural
 keywords:parody
@@ -75,6 +74,7 @@ keywords:doctor
 keywords:dramatic
 keywords:lgbt
 keywords:admiring
+keywords:sports
 keywords:conspiracy
 keywords:investigation
 keywords:workplace comedy
@@ -106,8 +106,8 @@ keywords:intense
 keywords:isekai
 keywords:ecchi
 keywords:post-apocalyptic future
-keywords:cheerful
 keywords:tournament
+keywords:cheerful
 keywords:period drama
 keywords:superhero team
 keywords:absurd
@@ -118,10 +118,10 @@ keywords:nostalgic
 keywords:urban fantasy
 keywords:fighting
 keywords:gore
-keywords:excited
 keywords:ghost
 keywords:future
 keywords:teen drama
+keywords:excited
 keywords:medical drama
 keywords:shoujo
 keywords:secret organization
@@ -134,7 +134,6 @@ keywords:space travel
 keywords:lighthearted
 keywords:whimsical
 keywords:satire
-keywords:witty
 keywords:witch
 keywords:spy
 keywords:joyful
@@ -142,6 +141,7 @@ keywords:private investigator
 keywords:war
 keywords:miniseries
 keywords:family conflict
+keywords:witty
 keywords:california
 keywords:battle
 keywords:historical drama
@@ -176,7 +176,6 @@ keywords:supernatural power
 keywords:philosophical
 keywords:based on toy
 keywords:private detective
-keywords:1980s
 keywords:england
 keywords:training
 keywords:anthropomorphism
@@ -189,6 +188,7 @@ keywords:enthusiastic
 keywords:bullying
 keywords:mysterious
 keywords:romantic
+keywords:1980s
 keywords:lapd
 keywords:travel
 keywords:organized crime
@@ -233,8 +233,8 @@ keywords:marriage
 keywords:earnest
 keywords:exhilarated
 keywords:canada
-keywords:action
 keywords:aggressive
+keywords:action
 keywords:mythology
 keywords:music
 keywords:giant robot
@@ -271,9 +271,9 @@ keywords:love polygon
 keywords:telenovela
 keywords:giant monster
 keywords:anxious
-keywords:surrealism
 keywords:1990s
 keywords:1960s
+keywords:surrealism
 keywords:donghua
 keywords:based on web novel
 keywords:original net animation (ona)
@@ -320,8 +320,8 @@ people:actor:Tom Kenny
 people:actor:Jeff Bennett
 people:actor:Kana Hanazawa
 people:actor:Yuki Kaji
-people:actor:Daisuke Namikawa
 people:actor:Miyuki Sawashiro
+people:actor:Daisuke Namikawa
 people:actor:Takehito Koyasu
 people:actor:Katsuyuki Konishi
 people:actor:Kevin Michael Richardson
@@ -383,8 +383,8 @@ people:actor:Eri Kitamura
 people:actor:Megumi Hayashibara
 people:actor:Megumi Han
 people:actor:Kenta Miyake
-people:actor:Eric Bauza
 people:actor:Carlos Alazraqui
+people:actor:Eric Bauza
 people:actor:Candi Milo
 people:actor:Maaya Sakamoto
 people:actor:Haruka Tomatsu
@@ -420,13 +420,12 @@ people:creator:Stephen J. Cannell
 people:creator:Greg Berlanti
 people:creator:Joe Kelly
 people:creator:Duncan Rouleau
-people:creator:Vince McMahon
 people:creator:Bill Lawrence
 people:creator:Alex Kurtzman
 people:creator:Glen A. Larson
 people:creator:Carlton Cuse
-people:creator:Steven T. Seagle
 people:creator:Joe Casey
+people:creator:Steven T. Seagle
 people:creator:Donald P. Bellisario
 people:creator:Taylor Sheridan
 people:creator:Dan Schneider
@@ -449,8 +448,8 @@ people:creator:Norman Lear
 people:creator:Shonda Rhimes
 people:creator:Bruno Heller
 people:creator:Eric Kripke
-people:creator:Anthony E. Zuiker
 people:creator:Ann Donahue
+people:creator:Anthony E. Zuiker
 people:creator:Jim Henson
 people:creator:Roberto Orci
 people:creator:Andrew Kreisberg
@@ -462,6 +461,7 @@ people:creator:Robert King
 people:creator:Michelle King
 people:creator:Michael Schur
 people:creator:Josh Schwartz
+people:creator:Jack Webb
 networks:CBS
 networks:ABC
 networks:NBC
@@ -486,12 +486,12 @@ networks:TSC
 networks:TVh
 networks:TVQ
 networks:Prime Video
-networks:The CW
 networks:ITV1
 networks:tv asahi
+networks:The CW
 networks:Gunma TV
 networks:The WB
-networks:Syfy
+networks:Tochigi TV
 lang_type:type:Scripted
 lang_type:lang:en
 lang_type:lang:ja

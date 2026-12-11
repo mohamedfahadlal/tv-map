@@ -15,7 +15,7 @@ MIN_VOTES = 20
 EXCLUDED_TYPES = {"News", "Talk Show", "Video", "Reality"}
 EXCLUDED_GENRES = {"News", "Talk", "Soap"}
 TOP_CAST_LIMIT = 8
-
+EXCLUDED_KEYWORDS = {"pro wrestling", "wrestling", "professional wrestling", "music program"}
 
 def parse_year(date_str: str | None) -> int | None:
     """Safely extract 4-digit year from YYYY-MM-DD."""
@@ -46,7 +46,7 @@ def extract_show_record(row_id: int, blob_str: str) -> dict | None:
     show_type = (data.get("type") or "").strip()
     if show_type in EXCLUDED_TYPES:
         return None
-
+    
     genres = [g["name"] for g in data.get("genres", []) if g.get("name")]
     if not genres or any(g in EXCLUDED_GENRES for g in genres):
         return None
@@ -55,6 +55,9 @@ def extract_show_record(row_id: int, blob_str: str) -> dict | None:
     kw_list = data.get("keywords", {}).get("results", [])
     keywords = [k["name"].lower().strip() for k in kw_list if k.get("name")]
 
+    if any(k in EXCLUDED_KEYWORDS for k in keywords):
+        return None
+    
     # 3. Extract top cast sorted by total_episode_count descending
     raw_cast = data.get("aggregate_credits", {}).get("cast", [])
     sorted_cast = sorted(
