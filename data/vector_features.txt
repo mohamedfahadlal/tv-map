@@ -1,0 +1,912 @@
+genres:Drama
+genres:Comedy
+genres:Animation
+genres:Sci-Fi & Fantasy
+genres:Action & Adventure
+genres:Crime
+genres:Mystery
+genres:Family
+genres:Kids
+genres:War & Politics
+genres:Western
+genres:Documentary
+genres:Reality
+genres:Romance
+keywords:anime
+keywords:based on manga
+keywords:sitcom
+keywords:romance
+keywords:based on novel or book
+keywords:shounen
+keywords:friendship
+keywords:magic
+keywords:supernatural
+keywords:high school
+keywords:school
+keywords:slice of life
+keywords:superhero
+keywords:based on comic
+keywords:coming of age
+keywords:super power
+keywords:family
+keywords:police
+keywords:new york city
+keywords:school life
+keywords:adventure
+keywords:detective
+keywords:japanese high school
+keywords:3d animation
+keywords:alien
+keywords:spin off
+keywords:amused
+keywords:seinen
+keywords:based on light novel
+keywords:los angeles, california
+keywords:police detective
+keywords:female protagonist
+keywords:martial arts
+keywords:hilarious
+keywords:murder
+keywords:horror
+keywords:fantasy
+keywords:demon
+keywords:mecha
+keywords:time travel
+keywords:family relationships
+keywords:anthology
+keywords:military
+keywords:historical
+keywords:space
+keywords:dark fantasy
+keywords:dark comedy
+keywords:murder investigation
+keywords:monster
+keywords:revenge
+keywords:thriller
+keywords:fantasy world
+keywords:remake
+keywords:survival
+keywords:sports
+keywords:based on movie
+keywords:police procedural
+keywords:parody
+keywords:robot
+keywords:doctor
+keywords:dramatic
+keywords:lgbt
+keywords:admiring
+keywords:conspiracy
+keywords:investigation
+keywords:workplace comedy
+keywords:tragedy
+keywords:dystopia
+keywords:inspirational
+keywords:small town
+keywords:sibling relationship
+keywords:lawyer
+keywords:playful
+keywords:comforting
+keywords:dysfunctional family
+keywords:based on video game
+keywords:politics
+keywords:cartoon
+keywords:london, england
+keywords:suspenseful
+keywords:romcom
+keywords:crime investigation
+keywords:adult animation
+keywords:fbi
+keywords:bromance
+keywords:sequel
+keywords:psychological
+keywords:hospital
+keywords:vampire
+keywords:suspense
+keywords:intense
+keywords:isekai
+keywords:ecchi
+keywords:post-apocalyptic future
+keywords:cheerful
+keywords:tournament
+keywords:period drama
+keywords:superhero team
+keywords:absurd
+keywords:rivalry
+keywords:harem
+keywords:criminal investigation
+keywords:nostalgic
+keywords:urban fantasy
+keywords:fighting
+keywords:gore
+keywords:excited
+keywords:ghost
+keywords:future
+keywords:teen drama
+keywords:medical drama
+keywords:shoujo
+keywords:secret organization
+keywords:complex
+keywords:adoring
+keywords:19th century
+keywords:friends
+keywords:serial killer
+keywords:space travel
+keywords:lighthearted
+keywords:whimsical
+keywords:satire
+keywords:witty
+keywords:witch
+keywords:spy
+keywords:joyful
+keywords:private investigator
+keywords:war
+keywords:miniseries
+keywords:family conflict
+keywords:california
+keywords:battle
+keywords:historical drama
+keywords:dragon
+keywords:psychological thriller
+keywords:awestruck
+keywords:bukatsu
+keywords:comedy
+keywords:educational
+keywords:reincarnation
+keywords:dog
+keywords:slapstick comedy
+keywords:god
+keywords:orphan
+keywords:criminal
+keywords:drugs
+keywords:prequel
+keywords:female friendship
+keywords:calm
+keywords:single mother
+keywords:parallel world
+keywords:halloween
+keywords:henshin heroes
+keywords:hero
+keywords:artificial intelligence (a.i.)
+keywords:japan
+keywords:secret agent
+keywords:chicago, illinois
+keywords:space opera
+keywords:hopeful
+keywords:supernatural power
+keywords:philosophical
+keywords:based on toy
+keywords:private detective
+keywords:1980s
+keywords:england
+keywords:training
+keywords:anthropomorphism
+keywords:magical girl
+keywords:bold
+keywords:animals
+keywords:religion
+keywords:competition
+keywords:enthusiastic
+keywords:bullying
+keywords:mysterious
+keywords:romantic
+keywords:lapd
+keywords:travel
+keywords:organized crime
+keywords:compassionate
+keywords:anti hero
+keywords:prodigy
+keywords:costume drama
+keywords:teenager
+keywords:homicide detective
+keywords:villain
+keywords:high school student
+keywords:reboot
+keywords:fight
+keywords:love
+keywords:psychic power
+keywords:dark
+keywords:legal drama
+keywords:thoughtful
+keywords:betrayal
+keywords:love triangle
+keywords:death
+keywords:swordplay
+keywords:android
+keywords:neo-noir
+keywords:murder mystery
+keywords:empathetic
+keywords:youkai
+keywords:angst
+keywords:school club
+keywords:sketch comedy
+keywords:teen superhero
+keywords:marvel cinematic universe (mcu)
+keywords:workplace
+keywords:criminal consultant
+keywords:secret identity
+keywords:roommates
+keywords:based on tv series
+keywords:curious
+keywords:female detective
+keywords:optimistic
+keywords:marriage
+keywords:earnest
+keywords:exhilarated
+keywords:canada
+keywords:action
+keywords:aggressive
+keywords:mythology
+keywords:music
+keywords:giant robot
+keywords:science fiction
+keywords:horror anthology
+keywords:based on true story
+keywords:fish out of water
+keywords:ninja
+keywords:single father
+keywords:sympathetic
+keywords:time skip
+keywords:scientist
+keywords:tense
+keywords:introspective
+keywords:familiar
+keywords:teenage romance
+keywords:cliché
+keywords:mutant
+keywords:transformation
+keywords:dramedy
+keywords:candid
+keywords:political intrigue
+keywords:terrorism
+keywords:group of friends
+keywords:young adult
+keywords:spacecraft
+keywords:assassin
+keywords:powerful
+keywords:mafia
+keywords:prison
+keywords:loving
+keywords:curse
+keywords:love polygon
+keywords:telenovela
+keywords:giant monster
+keywords:anxious
+keywords:surrealism
+keywords:1990s
+keywords:1960s
+keywords:donghua
+keywords:based on web novel
+keywords:original net animation (ona)
+keywords:alien planet
+keywords:vigilante
+keywords:fbi agent
+keywords:male friendship
+keywords:combat
+keywords:sentimental
+keywords:law firm
+keywords:san francisco, california
+keywords:wonder
+keywords:wild west
+keywords:good versus evil
+keywords:samurai
+keywords:family drama
+keywords:world war ii
+keywords:teen comedy
+keywords:proxy battle
+keywords:kids
+keywords:animation
+keywords:supervillain
+keywords:outlaw
+keywords:creature
+keywords:sword and sorcery
+keywords:royalty
+keywords:espionage
+keywords:based on young adult novel
+keywords:exciting
+keywords:island
+keywords:appreciative
+keywords:gunfight
+keywords:fugitive
+keywords:spirit
+keywords:historical fiction
+keywords:cat
+keywords:tokyo, japan
+keywords:college
+people:actor:Frank Welker
+people:actor:Dee Bradley Baker
+people:actor:Grey DeLisle
+people:actor:Yuichi Nakamura
+people:actor:Tom Kenny
+people:actor:Jeff Bennett
+people:actor:Kana Hanazawa
+people:actor:Yuki Kaji
+people:actor:Daisuke Namikawa
+people:actor:Miyuki Sawashiro
+people:actor:Takehito Koyasu
+people:actor:Katsuyuki Konishi
+people:actor:Kevin Michael Richardson
+people:actor:Tara Strong
+people:actor:Rie Kugimiya
+people:actor:Yoko Hikasa
+people:actor:Nobuhiko Okamoto
+people:actor:Kath Soucie
+people:actor:Saori Hayami
+people:actor:Rob Paulsen
+people:actor:Hiroshi Kamiya
+people:actor:Natsuki Hanae
+people:actor:Takahiro Sakurai
+people:actor:Jun Fukuyama
+people:actor:Tomokazu Seki
+people:actor:Jim Cummings
+people:actor:Koki Uchiyama
+people:actor:Akio Otsuka
+people:actor:Tress MacNeille
+people:actor:Fred Tatasciore
+people:actor:Daisuke Ono
+people:actor:Aoi Yuki
+people:actor:Mamoru Miyano
+people:actor:Junichi Suwabe
+people:actor:John DiMaggio
+people:actor:Atsumi Tanezaki
+people:actor:Yuma Uchida
+people:actor:Ayane Sakura
+people:actor:Maaya Uchida
+people:actor:Akira Ishida
+people:actor:Ai Kayano
+people:actor:Yoshimasa Hosoya
+people:actor:Kaito Ishikawa
+people:actor:Makoto Furukawa
+people:actor:Kappei Yamaguchi
+people:actor:Satoshi Hino
+people:actor:Cree Summer
+people:actor:Nobunaga Shimazaki
+people:actor:Mikako Komatsu
+people:actor:Hiroki Yasumoto
+people:actor:Asami Seto
+people:actor:Taku Yashiro
+people:actor:Maurice LaMarche
+people:actor:Kenjiro Tsuda
+people:actor:Marina Inoue
+people:actor:Nao Toyama
+people:actor:Keiji Fujiwara
+people:actor:Billy West
+people:actor:Kikuko Inoue
+people:actor:Mamiko Noto
+people:actor:Toshiyuki Morikawa
+people:actor:Shizuka Itoh
+people:actor:Corey Burton
+people:actor:Akari Kito
+people:actor:Houko Kuwashima
+people:actor:Sora Amamiya
+people:actor:Kaori Nazuka
+people:actor:Eri Kitamura
+people:actor:Megumi Hayashibara
+people:actor:Megumi Han
+people:actor:Kenta Miyake
+people:actor:Eric Bauza
+people:actor:Carlos Alazraqui
+people:actor:Candi Milo
+people:actor:Maaya Sakamoto
+people:actor:Haruka Tomatsu
+people:actor:Miyu Irino
+people:actor:Charlie Adler
+people:actor:Ayana Taketatsu
+people:actor:Sumire Uesaka
+people:actor:Tomori Kusunoki
+people:actor:Aki Toyosaki
+people:actor:Kenichi Suzumura
+people:actor:Unsho Ishizuka
+people:actor:Noriko Hidaka
+people:actor:Junya Enoki
+people:actor:Inori Minase
+people:actor:Phil LaMarr
+people:actor:Yui Horie
+people:actor:Aya Hisakawa
+people:actor:Romi Park
+people:actor:Ryohei Kimura
+people:actor:Aya Endo
+people:actor:Misaki Kuno
+people:actor:Reina Ueda
+people:actor:Nana Mizuki
+people:actor:Aya Hirano
+people:actor:Hiro Shimono
+people:actor:Yuko Sanpei
+people:actor:Dan Castellaneta
+people:creator:David E. Kelley
+people:creator:Dick Wolf
+people:creator:Ryan Murphy
+people:creator:Chuck Lorre
+people:creator:Stephen J. Cannell
+people:creator:Greg Berlanti
+people:creator:Joe Kelly
+people:creator:Duncan Rouleau
+people:creator:Vince McMahon
+people:creator:Bill Lawrence
+people:creator:Alex Kurtzman
+people:creator:Glen A. Larson
+people:creator:Carlton Cuse
+people:creator:Steven T. Seagle
+people:creator:Joe Casey
+people:creator:Donald P. Bellisario
+people:creator:Taylor Sheridan
+people:creator:Dan Schneider
+people:creator:Tyler Perry
+people:creator:Seth MacFarlane
+people:creator:Greg Daniels
+people:creator:Brad Falchuk
+people:creator:Gene Roddenberry
+people:creator:Dan Harmon
+people:creator:Gábor Csupó
+people:creator:Darren Star
+people:creator:Joss Whedon
+people:creator:Steven Bochco
+people:creator:Ian Brennan
+people:creator:Roy Huggins
+people:creator:Bryan Fuller
+people:creator:John Rogers
+people:creator:Rod Serling
+people:creator:Norman Lear
+people:creator:Shonda Rhimes
+people:creator:Bruno Heller
+people:creator:Eric Kripke
+people:creator:Anthony E. Zuiker
+people:creator:Ann Donahue
+people:creator:Jim Henson
+people:creator:Roberto Orci
+people:creator:Andrew Kreisberg
+people:creator:Mike Judge
+people:creator:Shawn Ryan
+people:creator:Brad Wright
+people:creator:Arlene Klasky
+people:creator:Robert King
+people:creator:Michelle King
+people:creator:Michael Schur
+people:creator:Josh Schwartz
+networks:CBS
+networks:ABC
+networks:NBC
+networks:Netflix
+networks:TOKYO MX
+networks:TV Tokyo
+networks:FOX
+networks:Cartoon Network
+networks:Nickelodeon
+networks:BS11
+networks:TBS
+networks:Fuji TV
+networks:TV Aichi
+networks:Disney Channel
+networks:TV Osaka
+networks:HBO
+networks:Syndication
+networks:BBC One
+networks:MBS
+networks:AT-X
+networks:TSC
+networks:TVh
+networks:TVQ
+networks:Prime Video
+networks:The CW
+networks:ITV1
+networks:tv asahi
+networks:Gunma TV
+networks:The WB
+networks:Syfy
+lang_type:type:Scripted
+lang_type:lang:en
+lang_type:lang:ja
+lang_type:type:Miniseries
+lang_type:lang:zh
+lang_type:lang:es
+lang_type:lang:tr
+lang_type:lang:ko
+lang_type:type:Documentary
+lang_type:lang:fr
+lang_type:lang:de
+lang_type:lang:ru
+lang_type:lang:it
+lang_type:lang:pt
+lang_type:lang:hi
+lang_type:lang:da
+lang_type:lang:tl
+lang_type:lang:sv
+lang_type:lang:cn
+lang_type:lang:hu
+lang_type:lang:nl
+lang_type:lang:bg
+lang_type:lang:ro
+lang_type:lang:cy
+lang_type:lang:pl
+lang_type:lang:he
+lang_type:lang:ar
+lang_type:lang:th
+numeric:log_seasons
+numeric:log_episodes
+numeric:log_years_running
+numeric:first_air_year
+numeric:rating
+numeric:log_popularity
+text:emb_0
+text:emb_1
+text:emb_2
+text:emb_3
+text:emb_4
+text:emb_5
+text:emb_6
+text:emb_7
+text:emb_8
+text:emb_9
+text:emb_10
+text:emb_11
+text:emb_12
+text:emb_13
+text:emb_14
+text:emb_15
+text:emb_16
+text:emb_17
+text:emb_18
+text:emb_19
+text:emb_20
+text:emb_21
+text:emb_22
+text:emb_23
+text:emb_24
+text:emb_25
+text:emb_26
+text:emb_27
+text:emb_28
+text:emb_29
+text:emb_30
+text:emb_31
+text:emb_32
+text:emb_33
+text:emb_34
+text:emb_35
+text:emb_36
+text:emb_37
+text:emb_38
+text:emb_39
+text:emb_40
+text:emb_41
+text:emb_42
+text:emb_43
+text:emb_44
+text:emb_45
+text:emb_46
+text:emb_47
+text:emb_48
+text:emb_49
+text:emb_50
+text:emb_51
+text:emb_52
+text:emb_53
+text:emb_54
+text:emb_55
+text:emb_56
+text:emb_57
+text:emb_58
+text:emb_59
+text:emb_60
+text:emb_61
+text:emb_62
+text:emb_63
+text:emb_64
+text:emb_65
+text:emb_66
+text:emb_67
+text:emb_68
+text:emb_69
+text:emb_70
+text:emb_71
+text:emb_72
+text:emb_73
+text:emb_74
+text:emb_75
+text:emb_76
+text:emb_77
+text:emb_78
+text:emb_79
+text:emb_80
+text:emb_81
+text:emb_82
+text:emb_83
+text:emb_84
+text:emb_85
+text:emb_86
+text:emb_87
+text:emb_88
+text:emb_89
+text:emb_90
+text:emb_91
+text:emb_92
+text:emb_93
+text:emb_94
+text:emb_95
+text:emb_96
+text:emb_97
+text:emb_98
+text:emb_99
+text:emb_100
+text:emb_101
+text:emb_102
+text:emb_103
+text:emb_104
+text:emb_105
+text:emb_106
+text:emb_107
+text:emb_108
+text:emb_109
+text:emb_110
+text:emb_111
+text:emb_112
+text:emb_113
+text:emb_114
+text:emb_115
+text:emb_116
+text:emb_117
+text:emb_118
+text:emb_119
+text:emb_120
+text:emb_121
+text:emb_122
+text:emb_123
+text:emb_124
+text:emb_125
+text:emb_126
+text:emb_127
+text:emb_128
+text:emb_129
+text:emb_130
+text:emb_131
+text:emb_132
+text:emb_133
+text:emb_134
+text:emb_135
+text:emb_136
+text:emb_137
+text:emb_138
+text:emb_139
+text:emb_140
+text:emb_141
+text:emb_142
+text:emb_143
+text:emb_144
+text:emb_145
+text:emb_146
+text:emb_147
+text:emb_148
+text:emb_149
+text:emb_150
+text:emb_151
+text:emb_152
+text:emb_153
+text:emb_154
+text:emb_155
+text:emb_156
+text:emb_157
+text:emb_158
+text:emb_159
+text:emb_160
+text:emb_161
+text:emb_162
+text:emb_163
+text:emb_164
+text:emb_165
+text:emb_166
+text:emb_167
+text:emb_168
+text:emb_169
+text:emb_170
+text:emb_171
+text:emb_172
+text:emb_173
+text:emb_174
+text:emb_175
+text:emb_176
+text:emb_177
+text:emb_178
+text:emb_179
+text:emb_180
+text:emb_181
+text:emb_182
+text:emb_183
+text:emb_184
+text:emb_185
+text:emb_186
+text:emb_187
+text:emb_188
+text:emb_189
+text:emb_190
+text:emb_191
+text:emb_192
+text:emb_193
+text:emb_194
+text:emb_195
+text:emb_196
+text:emb_197
+text:emb_198
+text:emb_199
+text:emb_200
+text:emb_201
+text:emb_202
+text:emb_203
+text:emb_204
+text:emb_205
+text:emb_206
+text:emb_207
+text:emb_208
+text:emb_209
+text:emb_210
+text:emb_211
+text:emb_212
+text:emb_213
+text:emb_214
+text:emb_215
+text:emb_216
+text:emb_217
+text:emb_218
+text:emb_219
+text:emb_220
+text:emb_221
+text:emb_222
+text:emb_223
+text:emb_224
+text:emb_225
+text:emb_226
+text:emb_227
+text:emb_228
+text:emb_229
+text:emb_230
+text:emb_231
+text:emb_232
+text:emb_233
+text:emb_234
+text:emb_235
+text:emb_236
+text:emb_237
+text:emb_238
+text:emb_239
+text:emb_240
+text:emb_241
+text:emb_242
+text:emb_243
+text:emb_244
+text:emb_245
+text:emb_246
+text:emb_247
+text:emb_248
+text:emb_249
+text:emb_250
+text:emb_251
+text:emb_252
+text:emb_253
+text:emb_254
+text:emb_255
+text:emb_256
+text:emb_257
+text:emb_258
+text:emb_259
+text:emb_260
+text:emb_261
+text:emb_262
+text:emb_263
+text:emb_264
+text:emb_265
+text:emb_266
+text:emb_267
+text:emb_268
+text:emb_269
+text:emb_270
+text:emb_271
+text:emb_272
+text:emb_273
+text:emb_274
+text:emb_275
+text:emb_276
+text:emb_277
+text:emb_278
+text:emb_279
+text:emb_280
+text:emb_281
+text:emb_282
+text:emb_283
+text:emb_284
+text:emb_285
+text:emb_286
+text:emb_287
+text:emb_288
+text:emb_289
+text:emb_290
+text:emb_291
+text:emb_292
+text:emb_293
+text:emb_294
+text:emb_295
+text:emb_296
+text:emb_297
+text:emb_298
+text:emb_299
+text:emb_300
+text:emb_301
+text:emb_302
+text:emb_303
+text:emb_304
+text:emb_305
+text:emb_306
+text:emb_307
+text:emb_308
+text:emb_309
+text:emb_310
+text:emb_311
+text:emb_312
+text:emb_313
+text:emb_314
+text:emb_315
+text:emb_316
+text:emb_317
+text:emb_318
+text:emb_319
+text:emb_320
+text:emb_321
+text:emb_322
+text:emb_323
+text:emb_324
+text:emb_325
+text:emb_326
+text:emb_327
+text:emb_328
+text:emb_329
+text:emb_330
+text:emb_331
+text:emb_332
+text:emb_333
+text:emb_334
+text:emb_335
+text:emb_336
+text:emb_337
+text:emb_338
+text:emb_339
+text:emb_340
+text:emb_341
+text:emb_342
+text:emb_343
+text:emb_344
+text:emb_345
+text:emb_346
+text:emb_347
+text:emb_348
+text:emb_349
+text:emb_350
+text:emb_351
+text:emb_352
+text:emb_353
+text:emb_354
+text:emb_355
+text:emb_356
+text:emb_357
+text:emb_358
+text:emb_359
+text:emb_360
+text:emb_361
+text:emb_362
+text:emb_363
+text:emb_364
+text:emb_365
+text:emb_366
+text:emb_367
+text:emb_368
+text:emb_369
+text:emb_370
+text:emb_371
+text:emb_372
+text:emb_373
+text:emb_374
+text:emb_375
+text:emb_376
+text:emb_377
+text:emb_378
+text:emb_379
+text:emb_380
+text:emb_381
+text:emb_382
+text:emb_383
