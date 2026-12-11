@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Python virtual environment & cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Large data artifacts (keep points.json tracked if deploying via GitHub Pages)
+data/*.db
+data/*.sqlite
+data/*.npy
+data/*.parquet
+data/*.csv
+data/*.json.gz
+!data/points.json
