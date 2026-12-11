@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Show Vector Map</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: rgba(17, 22, 33, 0.92);
+      --panel-border: rgba(255, 255, 255, 0.1);
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --chip-bg: rgba(255, 255, 255, 0.07);
+      --hover-bg: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    #map-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      cursor: grab;
+    }
+
+    #map-canvas.grabbing {
+      cursor: grabbing;
+    }
+
+    #map-canvas.pointer {
+      cursor: pointer;
+    }
+
+    /* Top-left Search & Controls */
+    .hud-top-left {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(340px, calc(100vw - 32px));
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      gap: 8px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .search-bar input::placeholder {
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      background: var(--chip-bg);
+      border: 1px solid var(--panel-border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .icon-btn.active {
+      background: rgba(88, 166, 255, 0.22);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .search-results {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      display: none;
+    }
+
+    .search-results.open {
+      display: block;
+    }
+
+    .search-item {
+      padding: 9px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      gap: 8px;
+    }
+
+    .search-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-item:hover, .search-item.highlighted {
+      background: var(--hover-bg);
+    }
+
+    .search-item-title {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* Filter Drawer */
+    .filter-drawer {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 12px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      max-height: calc(100vh - 130px);
+      overflow-y: auto;
+      display: none;
+    }
+
+    .filter-drawer.open {
+      display: block;
+    }
+
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--panel-border);
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 6px;
+      padding: 2px;
+      border: 1px solid var(--panel-border);
+    }
+
+    .mode-toggle button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .mode-toggle button.active {
+      background: var(--accent);
+      color: #0b0e14;
+    }
+
+    .filter-group {
+      margin-bottom: 12px;
+    }
+
+    .filter-group-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .checkbox-label input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Hover Tooltip */
+    #tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 30;
+      background: rgba(13, 17, 23, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 8px 11px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      max-width: 260px;
+      display: none;
+    }
+
+    .tt-title {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tt-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tt-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Right Side Panel (Show Details + Neighbors) */
+    #side-panel {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      bottom: 44px;
+      width: min(370px, calc(100vw - 32px));
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      backdrop-filter: blur(14px);
+      box-shadow: -8px 12px 32px rgba(0, 0, 0, 0.6);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(100% + 24px));
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: text;
+    }
+
+    #side-panel.open {
+      transform: translateX(0);
+    }
+
+    .sp-header {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--panel-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .sp-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .sp-meta {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sp-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      background: var(--chip-bg);
+      border: 1px solid var(--panel-border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: var(--text);
+    }
+
+    .chip.network {
+      border-color: rgba(88, 166, 255, 0.35);
+      color: #9ecbff;
+    }
+
+    .sp-overview {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #c9d1d9;
+    }
+
+    .sp-section-title {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .neighbor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .neighbor-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: background 0.12s;
+      gap: 8px;
+    }
+
+    .neighbor-item:hover {
+      background: var(--hover-bg);
+    }
+
+    .neighbor-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .neighbor-name {
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .neighbor-year {
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* Bottom-left Controls & Status + Bottom-right TMDB Attribution */
+    .hud-bottom-left {
+      position: fixed;
+      bottom: 14px;
+      left: 16px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+
+    .kbd {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 11px;
+      color: var(--text);
+      font-family: monospace;
+    }
+
+    .attribution {
+      position: fixed;
+      bottom: 14px;
+      right: 16px;
+      z-index: 15;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(11, 14, 20, 0.78);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .attribution a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      font-size: 15px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-overlay">Loading TV Show Vector Map…</div>
+  <canvas id="map-canvas"></canvas>
+
+  <!-- Top-Left Search & Filters -->
+  <div class="hud-top-left">
+    <div class="search-bar">
+      <input id="search-input" type="text" placeholder="Search TV shows… ( / )" autocomplete="off" />
+      <button id="toggle-filters-btn" class="icon-btn" title="Filter shows">Filters</button>
+      <button id="reset-view-btn" class="icon-btn" title="Reset zoom & selection">Reset</button>
+    </div>
+
+    <div id="search-results" class="search-results"></div>
+
+    <div id="filter-drawer" class="filter-drawer">
+      <div class="filter-header">
+        <span style="font-weight:600;font-size:13px;">Filter Shows</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <div class="mode-toggle" title="Match ALL selected criteria (AND) or ANY selected criteria (OR)">
+            <button id="mode-and" class="active" data-mode="AND">AND</button>
+            <button id="mode-or" data-mode="OR">OR</button>
+          </div>
+          <button id="clear-filters-btn" class="icon-btn">Clear</button>
+        </div>
+      </div>
+
+      <div class="filter-group" id="fg-genres">
+        <div class="filter-group-title">Genres</div>
+        <div class="checkbox-grid" id="list-genres"></div>
+      </div>
+
+      <div class="filter-group" id="fg-networks">
+        <div class="filter-group-title">Networks</div>
+        <div class="checkbox-grid" id="list-networks"></div>
+      </div>
+
+      <div class="filter-group" id="fg-languages" style="display:none;">
+        <div class="filter-group-title">Language</div>
+        <div class="checkbox-grid" id="list-languages"></div>
+      </div>
+
+      <div class="filter-group" id="fg-statuses" style="display:none;">
+        <div class="filter-group-title">Status</div>
+        <div class="checkbox-grid" id="list-statuses"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hover Tooltip -->
+  <div id="tooltip">
+    <div class="tt-title"><span class="tt-dot" id="tt-dot"></span><span id="tt-name"></span></div>
+    <div class="tt-sub" id="tt-sub"></div>
+  </div>
+
+  <!-- Click Side Panel -->
+  <aside id="side-panel">
+    <div class="sp-header">
+      <div>
+        <div class="sp-title" id="sp-title">Show Title</div>
+        <div class="sp-meta" id="sp-meta"></div>
+      </div>
+      <button id="close-panel-btn" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+    <div class="sp-body">
+      <div class="chips" id="sp-tags"></div>
+      <p class="sp-overview" id="sp-overview"></p>
+      <div>
+        <div class="sp-section-title">Most Similar Shows</div>
+        <div class="neighbor-list" id="sp-neighbors"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom-Left Status & Keybinds -->
+  <div class="hud-bottom-left">
+    <span id="status-count">0 shows</span>
+    <span>•</span>
+    <span><span class="kbd">L</span> Labels: <strong id="label-state">ON</strong></span>
+    <span>•</span>
+    <span><span class="kbd">Esc</span> Clear</span>
+  </div>
+
+  <!-- TMDB Attribution -->
+  <div class="attribution">
+    This product uses the TMDB API but is not endorsed or certified by TMDB.
+  </div>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // 1. STATE & CONFIGURATION
+      // =========================================================================
+      const DATA_URL = "data/points.json";
+      const GRID_SIZE = 80; // 80x80 spatial hash grid for O(1) hover/click lookup
+
+      const canvas = document.getElementById("map-canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Dataset structures
+      let points = [];
+      let idToPoint = new Map();
+      let genresVocab = [];
+      let networksVocab = [];
+      let languagesVocab = [];
+      let statusesVocab = [];
+      let clusters = [];
+      let spatialGrid = new Array(GRID_SIZE * GRID_SIZE);
+
+      // Camera transform: screenX = worldX * baseSize * scale + offsetX
+      let scale = 1.0;
+      let offsetX = 0;
+      let offsetY = 0;
+      let baseSize = Math.min(width, height) * 0.86;
+
+      // Interaction state
+      let isDragging = false;
+      let dragMoved = false;
+      let lastMouseX = 0;
+      let lastMouseY = 0;
+      let hoveredPoint = null;
+      let selectedPoint = null;
+      let neighborIdSet = new Set();
+      let showLabels = true;
+
+      // Filter state
+      let filterMode = "AND"; // "AND" | "OR"
+      const activeFilters = {
+        genres: new Set(),
+        networks: new Set(),
+        languages: new Set(),
+        statuses: new Set(),
+      };
+      let hasActiveFilters = false;
+
+      // Render loop flag
+      let needsRedraw = true;
+      let animFrameId = null;
+
+      function scheduleDraw() {
+        needsRedraw = true;
+      }
+
+      // =========================================================================
+      // 2. CANVAS RESIZE & COORDINATE TRANSFORMS
+      // =========================================================================
+      function resizeCanvas() {
+        const oldBase = baseSize;
+        const centerWorldX = (width * 0.5 - offsetX) / (oldBase * scale);
+        const centerWorldY = (height * 0.5 - offsetY) / (oldBase * scale);
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+
+        baseSize = Math.min(width, height) * 0.86;
+        offsetX = width * 0.5 - centerWorldX * baseSize * scale;
+        offsetY = height * 0.5 - centerWorldY * baseSize * scale;
+        scheduleDraw();
+      }
+
+      function resetCamera() {
+        scale = 1.0;
+        baseSize = Math.min(width, height) * 0.86;
+        offsetX = (width - baseSize) * 0.5;
+        offsetY = (height - baseSize) * 0.5;
+        scheduleDraw();
+      }
+
+      function worldToScreen(wx, wy) {
+        const s = baseSize * scale;
+        return [wx * s + offsetX, wy * s + offsetY];
+      }
+
+      function screenToWorld(sx, sy) {
+        const s = baseSize * scale;
+        return [(sx - offsetX) / s, (sy - offsetY) / s];
+      }
+
+      // Smoothly animate camera to center on (wx, wy) at targetScale
+      function flyTo(wx, wy, targetScale = Math.max(scale, 4.5)) {
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        const startScale = scale;
+        const startX = offsetX;
+        const startY = offsetY;
+
+        const endScale = Math.min(Math.max(targetScale, 0.5), 40);
+        const endX = width * 0.45 - wx * baseSize * endScale;
+        const endY = height * 0.5 - wy * baseSize * endScale;
+
+        const duration = 420;
+        const startTime = performance.now();
+
+        function step(now) {
+          const t = Math.min((now - startTime) / duration, 1);
+          const ease = 1 - Math.pow(1 - t, 3); // cubic ease-out
+          scale = startScale + (endScale - startScale) * ease;
+          offsetX = startX + (endX - startX) * ease;
+          offsetY = startY + (endY - startY) * ease;
+          scheduleDraw();
+          if (t < 1) {
+            animFrameId = requestAnimationFrame(step);
+          } else {
+            animFrameId = null;
+          }
+        }
+        animFrameId = requestAnimationFrame(step);
+      }
+
+      // =========================================================================
+      // 3. SPATIAL HASH GRID FOR FAST HOVER / CLICK
+      // =========================================================================
+      function buildSpatialGrid() {
+        for (let i = 0; i < spatialGrid.length; i++) {
+          spatialGrid[i] = [];
+        }
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          const gx = Math.min(GRID_SIZE - 1, Math.max(0, Math.floor(p.x * GRID_SIZE)));
+          const gy = Math.min(GRID_SIZE - 1, Math.max(0, Math.floor(p.y * GRID_SIZE)));
+          spatialGrid[gy * GRID_SIZE + gx].push(p);
+        }
+      }
+
+      function findNearestPoint(sx, sy, maxPixelRadius = 14) {
+        const [wx, wy] = screenToWorld(sx, sy);
+        const worldRadius = maxPixelRadius / (baseSize * scale);
+        const cellSpan = Math.ceil(worldRadius * GRID_SIZE) + 1;
+
+        const cx = Math.floor(wx * GRID_SIZE);
+        const cy = Math.floor(wy * GRID_SIZE);
+
+        const minX = Math.max(0, cx - cellSpan);
+        const maxX = Math.min(GRID_SIZE - 1, cx + cellSpan);
+        const minY = Math.max(0, cy - cellSpan);
+        const maxY = Math.min(GRID_SIZE - 1, cy + cellSpan);
+
+        let bestPoint = null;
+        let bestDistSq = maxPixelRadius * maxPixelRadius;
+
+        for (let gy = minY; gy <= maxY; gy++) {
+          const rowOffset = gy * GRID_SIZE;
+          for (let gx = minX; gx <= maxX; gx++) {
+            const bucket = spatialGrid[rowOffset + gx];
+            for (let i = 0; i < bucket.length; i++) {
+              const p = bucket[i];
+              // Prefer visible/matching points if filters are active
+              if (hasActiveFilters && !p.matches) continue;
+              const [px, py] = worldToScreen(p.x, p.y);
+              const dx = px - sx;
+              const dy = py - sy;
+              const dSq = dx * dx + dy * dy;
+              if (dSq < bestDistSq) {
+                bestDistSq = dSq;
+                bestPoint = p;
+              }
+            }
+          }
+        }
+        return bestPoint;
+      }
+
+      // =========================================================================
+      // 4. FILTERING ENGINE (AND / OR)
+      // =========================================================================
+      function recomputeFilters() {
+        const gSel = activeFilters.genres;
+        const nwSel = activeFilters.networks;
+        const lSel = activeFilters.languages;
+        const sSel = activeFilters.statuses;
+
+        hasActiveFilters = gSel.size > 0 || nwSel.size > 0 || lSel.size > 0 || sSel.size > 0;
+
+        if (!hasActiveFilters) {
+          for (let i = 0; i < points.length; i++) points[i].matches = true;
+          updateStatusCount(points.length);
+          scheduleDraw();
+          return;
+        }
+
+        let matchCount = 0;
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          let ok = false;
+
+          if (filterMode === "AND") {
+            ok = true;
+            if (gSel.size > 0 && !p.g.some((id) => gSel.has(id))) ok = false;
+            if (ok && nwSel.size > 0 && !p.nw.some((id) => nwSel.has(id))) ok = false;
+            if (ok && lSel.size > 0 && !lSel.has(p.l)) ok = false;
+            if (ok && sSel.size > 0 && !sSel.has(p.st)) ok = false;
+          } else {
+            // OR mode: matches if ANY checked criterion across active groups matches
+            if (gSel.size > 0 && p.g.some((id) => gSel.has(id))) ok = true;
+            if (!ok && nwSel.size > 0 && p.nw.some((id) => nwSel.has(id))) ok = true;
+            if (!ok && lSel.size > 0 && lSel.has(p.l)) ok = true;
+            if (!ok && sSel.size > 0 && sSel.has(p.st)) ok = true;
+          }
+
+          p.matches = ok;
+          if (ok) matchCount++;
+        }
+
+        updateStatusCount(matchCount);
+        scheduleDraw();
+      }
+
+      function updateStatusCount(count) {
+        const el = document.getElementById("status-count");
+        el.textContent = hasActiveFilters
+          ? `${count.toLocaleString()} / ${points.length.toLocaleString()} shows`
+          : `${points.length.toLocaleString()} shows`;
+      }
+
+      function renderCheckboxList(containerId, items, filterKey, useIndexAsValue = true) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+        items.forEach((label, idx) => {
+          const val = useIndexAsValue ? idx : label;
+          const lbl = document.createElement("label");
+          lbl.className = "checkbox-label";
+          lbl.title = label;
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.addEventListener("change", () => {
+            if (cb.checked) activeFilters[filterKey].add(val);
+            else activeFilters[filterKey].delete(val);
+            recomputeFilters();
+          });
+
+          const span = document.createElement("span");
+          span.textContent = label;
+          lbl.appendChild(cb);
+          lbl.appendChild(span);
+          container.appendChild(lbl);
+        });
+      }
+
+      // =========================================================================
+      // 5. MAIN CANVAS RENDER LOOP (VIEWPORT CULLED + DIRTY FLAG)
+      // =========================================================================
+      function draw() {
+        if (!needsRedraw) {
+          requestAnimationFrame(draw);
+          return;
+        }
+        needsRedraw = false;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        // Background
+        ctx.fillStyle = "#0b0e14";
+        ctx.fillRect(0, 0, width, height);
+
+        const s = baseSize * scale;
+        const pad = 20;
+
+        // Viewport bounds in world space for fast culling
+        const minWx = (-offsetX - pad) / s;
+        const maxWx = (width - offsetX + pad) / s;
+        const minWy = (-offsetY - pad) / s;
+        const maxWy = (height - offsetY + pad) / s;
+
+        // Dot radius scales gently with zoom
+        const baseRadius = Math.min(5.2, Math.max(2.1, 1.9 + Math.log2(Math.max(1, scale)) * 0.65));
+        const hasSelection = selectedPoint !== null;
+
+        // Pass 1: Dimmed points (non-matching filters or non-neighbors when a show is selected)
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          if (p.x < minWx || p.x > maxWx || p.y < minWy || p.y > maxWy) continue;
+
+          const isSelected = selectedPoint && p.i === selectedPoint.i;
+          const isNeighbor = hasSelection && neighborIdSet.has(p.i);
+          if (isSelected || isNeighbor) continue;
+
+          const isDimmed = (hasActiveFilters && !p.matches) || hasSelection;
+          if (!isDimmed) continue;
+
+          const px = p.x * s + offsetX;
+          const py = p.y * s + offsetY;
+          ctx.globalAlpha = hasActiveFilters && !p.matches ? 0.08 : 0.22;
+          ctx.fillStyle = p.h;
+          ctx.beginPath();
+          ctx.arc(px, py, baseRadius * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Pass 2: Active / Matching points
+        ctx.globalAlpha = 0.9;
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          if (p.x < minWx || p.x > maxWx || p.y < minWy || p.y > maxWy) continue;
+
+          const isSelected = selectedPoint && p.i === selectedPoint.i;
+          const isNeighbor = hasSelection && neighborIdSet.has(p.i);
+          if (isSelected || isNeighbor) continue;
+
+          const isDimmed = (hasActiveFilters && !p.matches) || hasSelection;
+          if (isDimmed) continue;
+
+          const px = p.x * s + offsetX;
+          const py = p.y * s + offsetY;
+          ctx.fillStyle = p.h;
+          ctx.beginPath();
+          ctx.arc(px, py, baseRadius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Pass 3: Selected show & 20 nearest neighbors + connection lines
+        if (selectedPoint) {
+          const [selX, selY] = worldToScreen(selectedPoint.x, selectedPoint.y);
+
+          // Subtle lines from selected show to its nearest neighbors
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (const nid of selectedPoint.nb) {
+            const np = idToPoint.get(nid);
+            if (!np) continue;
+            const [nx, ny] = worldToScreen(np.x, np.y);
+            ctx.moveTo(selX, selY);
+            ctx.lineTo(nx, ny);
+          }
+          ctx.stroke();
+
+          // Highlight neighbor dots
+          ctx.globalAlpha = 1.0;
+          for (const nid of selectedPoint.nb) {
+            const np = idToPoint.get(nid);
+            if (!np) continue;
+            const [nx, ny] = worldToScreen(np.x, np.y);
+            ctx.fillStyle = np.h;
+            ctx.beginPath();
+            ctx.arc(nx, ny, baseRadius * 1.45, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255,0.75)";
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+
+          // Highlight selected show dot
+          ctx.fillStyle = selectedPoint.h;
+          ctx.beginPath();
+          ctx.arc(selX, selY, baseRadius * 2.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+        }
+
+        // Pass 4: Hovered point ring
+        if (hoveredPoint) {
+          const [hx, hy] = worldToScreen(hoveredPoint.x, hoveredPoint.y);
+          ctx.globalAlpha = 1.0;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(hx, hy, baseRadius * 1.85, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Pass 5: Labels (toggled with 'L')
+        if (showLabels) {
+          // 5A: Cluster centroid labels (fade out when deeply zoomed into individual shows)
+          if (scale < 6.0 && clusters.length > 0) {
+            const alpha = scale < 3.5 ? 0.88 : Math.max(0, (6.0 - scale) / 2.5) * 0.88;
+            ctx.globalAlpha = alpha;
+            ctx.font = "600 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            for (let i = 0; i < clusters.length; i++) {
+              const cl = clusters[i];
+              if (cl.x < minWx || cl.x > maxWx || cl.y < minWy || cl.y > maxWy) continue;
+              const [cx, cy] = worldToScreen(cl.x, cl.y);
+
+              const text = cl.label;
+              const metrics = ctx.measureText(text);
+              const pillW = metrics.width + 14;
+              const pillH = 22;
+
+              ctx.fillStyle = "rgba(11, 14, 20, 0.72)";
+              ctx.beginPath();
+              ctx.roundRect(cx - pillW / 2, cy - pillH / 2, pillW, pillH, 6);
+              ctx.fill();
+
+              ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+              ctx.lineWidth = 1;
+              ctx.stroke();
+
+              ctx.fillStyle = "#f0f6fc";
+              ctx.fillText(text, cx, cy);
+            }
+          }
+
+          // 5B: Individual show titles (only when zoomed in >= 3.2x)
+          if (scale >= 3.2) {
+            ctx.globalAlpha = Math.min(1.0, (scale - 3.2) / 1.5);
+            ctx.font = "500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+
+            // Simple screen-space collision grid so titles don't overlap into unreadable mush
+            const cellW = 115;
+            const cellH = 18;
+            const occupied = new Set();
+
+            // Always reserve labels for selected + neighbor shows first
+            const priorityList = [];
+            if (selectedPoint) {
+              priorityList.push(selectedPoint);
+              for (const nid of selectedPoint.nb) {
+                const np = idToPoint.get(nid);
+                if (np) priorityList.push(np);
+              }
+            }
+
+            const drawTitle = (p, isPriority) => {
+              if (p.x < minWx || p.x > maxWx || p.y < minWy || p.y > maxWy) return;
+              if (hasActiveFilters && !p.matches && !isPriority) return;
+
+              const px = p.x * s + offsetX + baseRadius + 5;
+              const py = p.y * s + offsetY;
+              const gx = Math.floor(px / cellW);
+              const gy = Math.floor(py / cellH);
+              const key = `${gx},${gy}`;
+
+              if (!isPriority && occupied.has(key)) return;
+              occupied.add(key);
+
+              ctx.fillStyle = "rgba(11, 14, 20, 0.85)";
+              ctx.fillText(p.n, px + 1, py + 1);
+              ctx.fillStyle = isPriority ? "#ffffff" : "#d0d7de";
+              ctx.fillText(p.n, px, py);
+            };
+
+            for (const p of priorityList) drawTitle(p, true);
+            for (let i = 0; i < points.length; i++) drawTitle(points[i], false);
+          }
+        }
+
+        ctx.restore();
+        requestAnimationFrame(draw);
+      }
+
+      // =========================================================================
+      // 6. TOOLTIP & SIDE PANEL UI
+      // =========================================================================
+      const tooltip = document.getElementById("tooltip");
+      const ttDot = document.getElementById("tt-dot");
+      const ttName = document.getElementById("tt-name");
+      const ttSub = document.getElementById("tt-sub");
+
+      function updateTooltip(p, sx, sy) {
+        if (!p) {
+          tooltip.style.display = "none";
+          return;
+        }
+        ttDot.style.background = p.h;
+        ttName.textContent = p.n;
+        const gNames = p.g.map((id) => genresVocab[id]).filter(Boolean).slice(0, 2).join(", ");
+        const parts = [];
+        if (p.yr) parts.push(p.yr);
+        if (p.r) parts.push(`★ ${p.r.toFixed(1)}`);
+        if (gNames) parts.push(gNames);
+        ttSub.textContent = parts.join(" • ");
+
+        tooltip.style.display = "block";
+        const rect = tooltip.getBoundingClientRect();
+        const left = Math.min(width - rect.width - 12, sx + 14);
+        const top = Math.min(height - rect.height - 12, sy + 14);
+        tooltip.style.left = `${Math.max(12, left)}px`;
+        tooltip.style.top = `${Math.max(12, top)}px`;
+      }
+
+      const sidePanel = document.getElementById("side-panel");
+      function selectShow(p, shouldFly = false) {
+        selectedPoint = p;
+        neighborIdSet = p ? new Set(p.nb) : new Set();
+        scheduleDraw();
+
+        if (!p) {
+          sidePanel.classList.remove("open");
+          return;
+        }
+
+        document.getElementById("sp-title").textContent = p.n;
+
+        const metaParts = [];
+        if (p.yr) metaParts.push(`<span>${p.yr}</span>`);
+        if (p.r) metaParts.push(`<span>★ ${p.r.toFixed(1)}</span>`);
+        if (p.c >= 0 && clusters[p.c]) {
+          metaParts.push(`<span style="color:${p.h}">● ${clusters[p.c].label}</span>`);
+        }
+        document.getElementById("sp-meta").innerHTML = metaParts.join("<span>•</span>");
+
+        const tagsEl = document.getElementById("sp-tags");
+        tagsEl.innerHTML = "";
+        p.g.forEach((gid) => {
+          if (!genresVocab[gid]) return;
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = genresVocab[gid];
+          tagsEl.appendChild(chip);
+        });
+        p.nw.forEach((nid) => {
+          if (!networksVocab[nid]) return;
+          const chip = document.createElement("span");
+          chip.className = "chip network";
+          chip.textContent = networksVocab[nid];
+          tagsEl.appendChild(chip);
+        });
+
+        document.getElementById("sp-overview").textContent = p.o || "No overview available.";
+
+        const nbListEl = document.getElementById("sp-neighbors");
+        nbListEl.innerHTML = "";
+        p.nb.forEach((nid) => {
+          const np = idToPoint.get(nid);
+          if (!np) return;
+          const row = document.createElement("div");
+          row.className = "neighbor-item";
+          row.innerHTML = `
+            <div class="neighbor-left">
+              <span class="tt-dot" style="background:${np.h}"></span>
+              <span class="neighbor-name">${escapeHtml(np.n)}</span>
+            </div>
+            <span class="neighbor-year">${np.yr || ""}</span>
+          `;
+          row.addEventListener("click", () => selectShow(np, true));
+          nbListEl.appendChild(row);
+        });
+
+        sidePanel.classList.add("open");
+        if (shouldFly) flyTo(p.x, p.y);
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      // =========================================================================
+      // 7. MOUSE, WHEEL, KEYBOARD & SEARCH EVENTS
+      // =========================================================================
+      canvas.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        isDragging = true;
+        dragMoved = false;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+        canvas.classList.add("grabbing");
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (isDragging) {
+          const dx = e.clientX - lastMouseX;
+          const dy = e.clientY - lastMouseY;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragMoved = true;
+          offsetX += dx;
+          offsetY += dy;
+          lastMouseX = e.clientX;
+          lastMouseY = e.clientY;
+          updateTooltip(null);
+          scheduleDraw();
+          return;
+        }
+
+        if (e.target !== canvas) {
+          if (hoveredPoint) {
+            hoveredPoint = null;
+            updateTooltip(null);
+            scheduleDraw();
+          }
+          return;
+        }
+
+        const hit = findNearestPoint(e.clientX, e.clientY, 13);
+        if (hit !== hoveredPoint) {
+          hoveredPoint = hit;
+          canvas.classList.toggle("pointer", Boolean(hit));
+          scheduleDraw();
+        }
+        updateTooltip(hit, e.clientX, e.clientY);
+      });
+
+      window.addEventListener("mouseup", (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        canvas.classList.remove("grabbing");
+
+        if (!dragMoved && e.target === canvas) {
+          const hit = findNearestPoint(e.clientX, e.clientY, 13);
+          selectShow(hit, false);
+        }
+      });
+
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        if (animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+
+        const zoomFactor = e.deltaY < 0 ? 1.16 : 1 / 1.16;
+        const newScale = Math.min(Math.max(scale * zoomFactor, 0.4), 50);
+        const ratio = newScale / scale;
+
+        // Zoom anchored at cursor position
+        offsetX = e.clientX - (e.clientX - offsetX) * ratio;
+        offsetY = e.clientY - (e.clientY - offsetY) * ratio;
+        scale = newScale;
+        scheduleDraw();
+      }, { passive: false });
+
+      // Search input & autocomplete
+      const searchInput = document.getElementById("search-input");
+      const searchResults = document.getElementById("search-results");
+
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) {
+          searchResults.classList.remove("open");
+          searchResults.innerHTML = "";
+          return;
+        }
+
+        // Rank prefix matches first, then substring matches
+        const prefixMatches = [];
+        const subMatches = [];
+        for (let i = 0; i < points.length; i++) {
+          const lower = points[i].nLower;
+          if (lower.startsWith(q)) prefixMatches.push(points[i]);
+          else if (lower.includes(q)) subMatches.push(points[i]);
+          if (prefixMatches.length + subMatches.length >= 25) break;
+        }
+
+        const matches = prefixMatches.concat(subMatches).slice(0, 12);
+        searchResults.innerHTML = "";
+
+        if (matches.length === 0) {
+          searchResults.innerHTML = `<div class="search-item"><span class="search-item-meta">No matching shows</span></div>`;
+        } else {
+          matches.forEach((p) => {
+            const div = document.createElement("div");
+            div.className = "search-item";
+            div.innerHTML = `
+              <span class="search-item-title">${escapeHtml(p.n)}</span>
+              <span class="search-item-meta">${p.yr || ""}</span>
+            `;
+            div.addEventListener("click", () => {
+              searchResults.classList.remove("open");
+              searchInput.value = p.n;
+              selectShow(p, true);
+            });
+            searchResults.appendChild(div);
+          });
+        }
+        searchResults.classList.add("open");
+      });
+
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const firstItem = searchResults.querySelector(".search-item");
+          if (firstItem) firstItem.click();
+        }
+      });
+
+      // UI Buttons
+      const filterDrawer = document.getElementById("filter-drawer");
+      const toggleFiltersBtn = document.getElementById("toggle-filters-btn");
+
+      toggleFiltersBtn.addEventListener("click", () => {
+        const open = filterDrawer.classList.toggle("open");
+        toggleFiltersBtn.classList.toggle("active", open);
+        if (open) searchResults.classList.remove("open");
+      });
+
+      document.getElementById("reset-view-btn").addEventListener("click", () => {
+        selectShow(null);
+        resetCamera();
+      });
+
+      document.getElementById("close-panel-btn").addEventListener("click", () => selectShow(null));
+
+      document.querySelectorAll(".mode-toggle button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mode-toggle button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          filterMode = btn.dataset.mode;
+          recomputeFilters();
+        });
+      });
+
+      document.getElementById("clear-filters-btn").addEventListener("click", () => {
+        activeFilters.genres.clear();
+        activeFilters.networks.clear();
+        activeFilters.languages.clear();
+        activeFilters.statuses.clear();
+        filterDrawer.querySelectorAll("input[type=checkbox]").forEach((cb) => (cb.checked = false));
+        recomputeFilters();
+      });
+
+      // Keyboard shortcuts
+      window.addEventListener("keydown", (e) => {
+        if (document.activeElement === searchInput) {
+          if (e.key === "Escape") {
+            searchInput.blur();
+            searchResults.classList.remove("open");
+          }
+          return;
+        }
+
+        if (e.key === "/") {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === "l" || e.key === "L") {
+          showLabels = !showLabels;
+          document.getElementById("label-state").textContent = showLabels ? "ON" : "OFF";
+          scheduleDraw();
+        } else if (e.key === "Escape") {
+          selectShow(null);
+          searchResults.classList.remove("open");
+          filterDrawer.classList.remove("open");
+          toggleFiltersBtn.classList.remove("active");
+        }
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+
+      // =========================================================================
+      // 8. LOAD DATA & INITIALIZE
+      // =========================================================================
+      async function init() {
+        try {
+          const resp = await fetch(DATA_URL);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status} loading ${DATA_URL}`);
+          const data = await resp.json();
+
+          genresVocab = data.genres || [];
+          networksVocab = data.networks || [];
+          languagesVocab = data.languages || [];
+          statusesVocab = data.statuses || [];
+
+          // Convert cluster dictionary to indexed array
+          const rawClusters = data.clusters || {};
+          Object.entries(rawClusters).forEach(([cid, meta]) => {
+            clusters[Number(cid)] = meta;
+          });
+
+          // Normalize points and collect optional language/status vocab if present
+          const langSet = new Set(languagesVocab);
+          const statusSet = new Set(statusesVocab);
+
+          points = (data.points || []).map((raw) => {
+            if (raw.l && !languagesVocab.length) langSet.add(raw.l);
+            if (raw.st && !statusesVocab.length) statusSet.add(raw.st);
+
+            const pt = {
+              i: raw.i,
+              n: raw.n,
+              nLower: raw.n.toLowerCase(),
+              x: raw.x,
+              y: raw.y,
+              c: raw.c,
+              h: raw.h || "#6c8ebf",
+              yr: raw.yr,
+              r: raw.r,
+              g: raw.g || [],
+              nw: raw.nw || [],
+              l: raw.l ?? null,
+              st: raw.st ?? null,
+              o: raw.o || "",
+              nb: raw.nb || [],
+              matches: true,
+            };
+            idToPoint.set(pt.i, pt);
+            return pt;
+          });
+
+          // Populate filter checkboxes
+          renderCheckboxList("list-genres", genresVocab, "genres", true);
+          renderCheckboxList("list-networks", networksVocab, "networks", true);
+
+          if (languagesVocab.length > 0 || langSet.size > 0) {
+            const list = languagesVocab.length ? languagesVocab : Array.from(langSet).sort();
+            document.getElementById("fg-languages").style.display = "block";
+            renderCheckboxList("list-languages", list, "languages", languagesVocab.length > 0);
+          }
+
+          if (statusesVocab.length > 0 || statusSet.size > 0) {
+            const list = statusesVocab.length ? statusesVocab : Array.from(statusSet).sort();
+            document.getElementById("fg-statuses").style.display = "block";
+            renderCheckboxList("list-statuses", list, "statuses", statusesVocab.length > 0);
+          }
+
+          buildSpatialGrid();
+          updateStatusCount(points.length);
+          resizeCanvas();
+          resetCamera();
+
+          document.getElementById("loading-overlay").style.display = "none";
+          requestAnimationFrame(draw);
+        } catch (err) {
+          document.getElementById("loading-overlay").textContent =
+            `Error loading map data: ${err.message}. Make sure you run via a local HTTP server (e.g. python -m http.server).`;
+          console.error(err);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
